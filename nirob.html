@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdeee1; --crimson:#f01f4b; --deep:#b30f3a; --ink:#5a2e2a; --rose:#e11d58;
+    --serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
+    --display:'Abril Fatface','Bodoni MT','Didot','Playfair Display',Georgia,serif;
+    --script:'Great Vibes','Snell Roundhand','Segoe Script','Brush Script MT',cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--cream);
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:var(--serif)}
+  .stage{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;display:block}
+
+  /* ───────── Stage 1 · heart + bow ───────── */
+  #s1{background:
+      radial-gradient(ellipse 70% 55% at 64% 30%, #fff4ec 0%, rgba(255,244,236,0) 70%),
+      linear-gradient(#fdeee2 0%, #fbe3d4 60%, #f8d8c8 100%);}
+  #heart{position:absolute;left:64%;top:30%;width:clamp(96px,23vmin,200px);aspect-ratio:1;
+    transform:translate(-50%,-50%);pointer-events:none}
+  #heart::before{content:"";position:absolute;inset:-130%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,86,128,.55) 0%,rgba(255,140,165,.34) 28%,rgba(255,190,200,0) 60%);
+    animation:halo 2.6s ease-in-out infinite;transition:opacity .5s}
+  #heart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+    filter:drop-shadow(0 10px 16px rgba(230,30,80,.35));
+    animation:beat 2.6s ease-in-out infinite;transform-origin:50% 55%;
+    transition:opacity .35s, scale .5s}
+  #heart.gone svg{opacity:0;scale:1.7;animation:none}
+  #heart.gone::before{opacity:0}
+  @keyframes beat{0%,70%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1)}42%{transform:scale(1.09)}}
+  @keyframes halo{0%,70%,100%{transform:scale(1);opacity:.85}14%{transform:scale(1.12);opacity:1}42%{transform:scale(1.07)}}
+  .cap{position:absolute;left:50%;bottom:calc(100% + clamp(18px,4vmin,34px));transform:translateX(-50%);white-space:nowrap;
+    font:italic 600 clamp(12px,1.9vmin + 5px,18px)/1 var(--serif);color:#6d3a3a;letter-spacing:.04em;transition:opacity .5s}
+  .hint{position:absolute;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));text-align:center;
+    font:700 clamp(9px,1.2vmin + 6px,12px)/1 var(--serif);letter-spacing:.32em;color:#8a4a48;text-transform:uppercase;
+    animation:hint 2.2s ease-in-out infinite;transition:opacity .4s;pointer-events:none}
+  @keyframes hint{0%,100%{opacity:.45}50%{opacity:1}}
+  #s1.fired .cap,#s1.fired .hint{opacity:0;animation:none}
+  #c1{touch-action:none;cursor:grab}
+  #c1:active{cursor:grabbing}
+
+  /* floating orb used for the transitions */
+  .orb{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;z-index:50;pointer-events:none;will-change:transform}
+  #orbRed{background:radial-gradient(circle at 35% 30%,#ff7b97,#f01f4b 55%,#c80f3d);box-shadow:0 0 30px 10px rgba(240,31,75,.45)}
+  #orbGlow{width:60px;height:60px;margin:-30px 0 0 -30px;opacity:0;
+    background:radial-gradient(circle,#fff 0%,#fff6dc 26%,#ffd89a 52%,#ffb98a 74%,rgba(255,170,120,0) 100%)}
+
+  /* ───────── Stage 2 · crimson ───────── */
+  #s2{visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:
+      radial-gradient(ellipse 60% 50% at 12% 30%, rgba(255,92,120,.95), rgba(255,92,120,0) 70%),
+      radial-gradient(ellipse 70% 60% at 95% 100%, rgba(170,8,48,.9), rgba(170,8,48,0) 70%),
+      radial-gradient(ellipse 50% 40% at 60% 0%, rgba(255,60,95,.8), rgba(255,60,95,0) 70%),
+      #ec1b48;}
+  #s2.on{visibility:visible}
+  .wish{margin:0 0 .6em;font:italic 600 clamp(12px,1.8vmin + 6px,19px)/1 var(--serif);color:rgba(255,224,230,.85);letter-spacing:.06em;
+    opacity:0;transition:opacity .9s}
+  #s2.on .wish{opacity:1;transition-delay:.2s}
+  .hb{margin:0;font:400 min(17.5vw,17vh)/.98 var(--display);color:#fff3f5;letter-spacing:.005em;
+    text-shadow:0 8px 34px rgba(110,0,30,.35)}
+  .hb .line{display:block;min-height:1em}
+  .ch{display:inline-block;animation:pop .45s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(.28em) scale(.92);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+  .swash{width:min(60vw,46vh,420px);height:auto;margin-top:.2em;overflow:visible}
+  .swash path{fill:none;stroke:#f6c453;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+  #s2.showline .swash path{animation:draw 1s cubic-bezier(.5,0,.2,1) forwards}
+  #s2.showline .swash path+path{animation-delay:.18s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .sub{margin:.9em 0 0;font:italic 600 clamp(11px,1.5vmin + 5px,16px)/1 var(--serif);color:rgba(255,224,230,.85);letter-spacing:.07em;
+    opacity:0;transform:translateY(6px);transition:opacity .9s,transform .9s}
+  #s2.showsub .sub{opacity:1;transform:none}
+
+  /* ───────── Stage 3 · tree ───────── */
+  #s3{visibility:hidden;background:
+      radial-gradient(ellipse 60% 45% at 62% 94%, rgba(255,214,150,.95), rgba(255,214,150,0) 70%),
+      radial-gradient(ellipse 50% 40% at 4% 72%, rgba(255,176,190,.55), rgba(255,176,190,0) 70%),
+      radial-gradient(ellipse 80% 60% at 50% 28%, #fff2e4, rgba(255,242,228,0) 80%),
+      linear-gradient(#fde3cf,#fbd2bb);}
+  #s3.on{visibility:visible}
+  .copy{position:absolute;left:6vw;bottom:calc(11vh + env(safe-area-inset-bottom));max-width:52vw;pointer-events:none}
+  .make{margin:0;font:italic 600 clamp(12px,1.7vmin + 5px,18px)/1 var(--serif);color:#a1505a;letter-spacing:.05em;opacity:0}
+  #s3.on .make{animation:fadeUp .9s .8s both}
+  .script{margin:.08em 0 .05em;font:400 min(8vw,7.2vh)/1.2 var(--script);color:var(--rose);white-space:nowrap;
+    text-shadow:0 0 22px rgba(255,90,140,.5),0 2px 0 rgba(255,255,255,.55)}
+  .script .ln{display:block;clip-path:inset(-30% 100% -40% -5%)}
+  #s3.on .script .ln{animation:write 2.2s cubic-bezier(.55,0,.3,1) 1.4s forwards}
+  #s3.on .script .ln2{animation-delay:3.4s;animation-duration:1.6s}
+  @keyframes write{to{clip-path:inset(-30% -8% -40% -5%)}}
+  .bloom{margin:0;font:italic 600 clamp(11px,1.5vmin + 4px,16px)/1.3 var(--serif);color:#b2606b;letter-spacing:.04em;opacity:0}
+  #s3.on .bloom{animation:fadeUp 1s 5.4s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (orientation:landscape){ .script{font-size:min(5.4vw,9vh)} .copy{left:7vw;bottom:14vh;max-width:40vw} }
+
+  #replay{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:60;
+    border:1px solid rgba(160,60,80,.35);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#9c3550;font:700 12px var(--serif);letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;border-radius:99px;
+    cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s,background .2s}
+  #replay.show{opacity:1;pointer-events:auto}
+  #replay:hover{background:rgba(255,255,255,.85)}
+</style>
+</head>
+<body>
+
+<!-- Stage 1 -->
+<section id="s1" class="stage">
+  <div id="heart">
+    <div class="cap" id="cap">a little something, for you</div>
+    <svg viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true">
+      <defs>
+        <radialGradient id="hg" cx=".36" cy=".3" r=".85">
+          <stop offset="0" stop-color="#ffc9d6"/><stop offset=".45" stop-color="#ff6a92"/><stop offset="1" stop-color="#e8164f"/>
+        </radialGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation=".04"/></filter>
+      </defs>
+      <path d="M0 .9 C1.3 .15 .95 -.95 0 -.38 C-.95 -.95 -1.3 .15 0 .9Z" fill="url(#hg)"/>
+      <ellipse cx="-.42" cy="-.42" rx=".2" ry=".11" transform="rotate(-35 -.42 -.42)" fill="#fff" opacity=".7" filter="url(#blur)"/>
+    </svg>
+  </div>
+  <div class="hint">Pull &amp; Release</div>
+  <canvas id="c1"></canvas>
+</section>
+
+<!-- Stage 2 -->
+<section id="s2" class="stage">
+  <p class="wish">make a wish…</p>
+  <h1 class="hb"><span class="line" id="l1"></span><span class="line" id="l2"></span></h1>
+  <svg class="swash" viewBox="0 0 300 24" aria-hidden="true">
+    <path d="M6 14 C 70 4, 170 20, 294 8" stroke-width="2.6"/>
+    <path d="M40 19 C 110 12, 190 22, 262 15" stroke-width="1.4" opacity=".7"/>
+  </svg>
+  <p class="sub">to someone worth celebrating</p>
+</section>
+
+<!-- Stage 3 -->
+<section id="s3" class="stage">
+  <canvas id="c3"></canvas>
+  <div class="copy">
+    <p class="make">and… make it count</p>
+    <h2 class="script"><span class="ln">Happy Birthday</span><span class="ln ln2">to you <span id="nm">Nirob</span></span></h2>
+    <p class="bloom">here's to a year that blooms</p>
+  </div>
+</section>
+
+<div id="orbRed" class="orb" style="display:none"></div>
+<div id="orbGlow" class="orb"></div>
+<button id="replay" type="button">↻ Replay</button>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const to = (qs.get('to') || '').trim().slice(0, 30);
+if (to) $('#nm').textContent = to;
+if (to) $('#cap').textContent = 'a little something, for ' + to;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const easeBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2); };
+const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+const c1 = $('#c1'), x1 = c1.getContext('2d');
+const c3 = $('#c3'), x3 = c3.getContext('2d');
+const heartEl = $('#heart');
+let W, H, DPR, U, state = 's1';
+
+function heartPath(ctx, cx, cy, s) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + s*.9);
+  ctx.bezierCurveTo(cx + s*1.3, cy + s*.15, cx + s*.95, cy - s*.95, cx, cy - s*.38);
+  ctx.bezierCurveTo(cx - s*.95, cy - s*.95, cx - s*1.3, cy + s*.15, cx, cy + s*.9);
+  ctx.closePath();
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+const bow = { x: 0, y: 0, pv: 0, ang: 0, state: 'ready' };
+let HC = { x: 0, y: 0, r: 40 };
+function layout1() {
+  const portrait = H > W;
+  bow.x = W * (portrait ? .22 : .2);
+  bow.y = H * (portrait ? .74 : .72);
+  const t = heartEl.style.transform; heartEl.style.transform = '';
+  const r = heartEl.getBoundingClientRect();
+  heartEl.style.transform = t;
+  HC = { x: r.left + r.width/2, y: r.top + r.height/2, r: r.width * .44 };
+}
+function resize() {
+  W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, 2);
+  for (const c of [c1, c3]) { c.width = W*DPR; c.height = H*DPR; c.style.width = W+'px'; c.style.height = H+'px'; }
+  U = clamp(Math.min(W, H) / 520, .8, 1.5);
+  layout1();
+  if (state === 's3') { buildTree(); layerDirty = true; }
+}
+addEventListener('resize', resize);
+
+/* ============================================================
+   STAGE 1 — pull & release
+   ============================================================ */
+let drag = null, arrow = null, parts = [], rings = [], glows = [], shake = null, idleT = null;
+
+function armIdle() { clearTimeout(idleT); idleT = setTimeout(startAuto, 8000); }
+function startAuto() {
+  if (state !== 's1' || bow.state !== 'ready' || drag) return;
+  drag = { auto: true, t0: performance.now(), dx: 0, dy: 0 };
+}
+c1.addEventListener('pointerdown', e => {
+  if (state !== 's1' || bow.state !== 'ready') return;
+  clearTimeout(idleT);
+  drag = { x0: e.clientX, y0: e.clientY, dx: 0, dy: 0, auto: false };
+  try { c1.setPointerCapture(e.pointerId); } catch (_) {}
+});
+c1.addEventListener('pointermove', e => {
+  if (drag && !drag.auto) { drag.dx = e.clientX - drag.x0; drag.dy = e.clientY - drag.y0; }
+});
+const up = () => { if (drag && !drag.auto) release(); };
+c1.addEventListener('pointerup', up);
+c1.addEventListener('pointercancel', up);
+
+function release() {
+  const d = Math.hypot(drag.dx, drag.dy);
+  const ang = d > 8 ? Math.atan2(-drag.dy, -drag.dx) : null;
+  const pull = Math.min(d, 120 * U);
+  drag = null;
+  if (ang === null || pull < 28 * U) { armIdle(); return; }
+  fire(ang, pull);
+}
+function fire(ang, pull) {
+  bow.state = 'flying';
+  const sp = (760 + pull / U * 6.5) * U;
+  arrow = { x: bow.x + Math.cos(ang) * 66 * U, y: bow.y + Math.sin(ang) * 66 * U, ang, sp, age: 0, stuck: false };
+}
+function lostArrow() { arrow = null; bow.state = 'ready'; armIdle(); }
+
+function onHit() {
+  bow.state = 'hit';
+  arrow.stuck = true;
+  arrow.rx = arrow.x - HC.x; arrow.ry = arrow.y - HC.y;
+  shake = { t0: performance.now(), dur: 520 };
+  $('#s1').classList.add('fired');
+  setTimeout(burst, 560);
+}
+function burst() {
+  heartEl.classList.add('gone');
+  heartEl.style.transform = '';
+  const cols = ['#ffb3c1', '#ff4d79', '#ffd27a', '#ffffff', '#ff8fa3', '#f6c453'];
+  for (let i = 0; i < 80; i++) {
+    const a = Math.random() * Math.PI * 2, s = (90 + Math.random() * 420) * U;
+    parts.push({ x: HC.x, y: HC.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 90 * U,
+      life: 0, max: .9 + Math.random() * .9, size: (2 + Math.random() * 4) * U, col: cols[i % cols.length],
+      heart: Math.random() < .3, rot: Math.random() * 6, vr: (Math.random() - .5) * 8 });
+  }
+  rings.push({ x: HC.x, y: HC.y, t: 0 });
+  glows.push({ x: HC.x, y: HC.y, t: 0 });
+  arrow = null;
+  setTimeout(dropOrb, 380);
+}
+
+async function dropOrb() {
+  const orb = $('#orbRed'); orb.style.display = 'block';
+  const x = HC.x, y0 = HC.y, y1 = H * .7;
+  const fall = orb.animate([
+    { transform: `translate(${x}px,${y0}px) scale(.2)`, offset: 0, easing: 'cubic-bezier(.5,0,1,.6)' },
+    { transform: `translate(${x}px,${y1}px) scale(1)`, offset: .62, easing: 'cubic-bezier(0,.5,.5,1)' },
+    { transform: `translate(${x}px,${y1 - 46*U}px) scale(1)`, offset: .8, easing: 'cubic-bezier(.5,0,1,.6)' },
+    { transform: `translate(${x}px,${y1}px) scale(1)`, offset: 1 }
+  ], { duration: 1250, fill: 'forwards' });
+  await fall.finished;
+  await sleep(120);
+  const k = Math.hypot(W, H) / 18 * 1.1;
+  const grow = orb.animate([
+    { transform: `translate(${x}px,${y1}px) scale(1)` },
+    { transform: `translate(${x}px,${y1}px) scale(${k})` }
+  ], { duration: 1100, easing: 'cubic-bezier(.7,0,.9,.5)', fill: 'forwards' });
+  await grow.finished;
+  $('#s1').style.display = 'none';
+  state = 's2';
+  $('#s2').classList.add('on');
+  orb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' });
+  await sleep(500);
+  orb.style.display = 'none';
+  runStage2();
+}
+
+function drawArrow(ctx, ang) {
+  ctx.save(); ctx.rotate(ang);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#6b3a30'; ctx.lineWidth = 2.3;
+  ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(-6, 0); ctx.stroke();
+  ctx.fillStyle = '#d9304f';
+  ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-9, -4.5); ctx.lineTo(-9, 4.5); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#ea6f89'; ctx.lineWidth = 2;
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(-80, 5.5 * s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-62, 0); ctx.lineTo(-72, 5.5 * s); ctx.stroke(); }
+  ctx.restore();
+}
+
+function frame1(now, dt) {
+  x1.setTransform(DPR, 0, 0, DPR, 0, 0);
+  x1.clearRect(0, 0, W, H);
+
+  // heart shake
+  if (shake) {
+    const p = clamp((now - shake.t0) / shake.dur, 0, 1), a = (1 - p) * 7;
+    shake.ox = Math.sin(p * 60) * a; shake.oy = Math.cos(p * 47) * a * .6;
+    heartEl.style.transform = `translate(-50%,-50%) translate(${shake.ox}px,${shake.oy}px)`;
+    if (p >= 1) shake = null;
+  }
+
+  // warm glow after burst
+  for (const g of glows) {
+    g.t += dt; const p = g.t / 1.6; if (p >= 1) continue;
+    const r = lerp(30, 280, easeOut(p)) * U;
+    const gr = x1.createRadialGradient(g.x, g.y, 0, g.x, g.y, r);
+    gr.addColorStop(0, `rgba(255,214,150,${.75 * (1 - p)})`); gr.addColorStop(1, 'rgba(255,214,150,0)');
+    x1.fillStyle = gr; x1.beginPath(); x1.arc(g.x, g.y, r, 0, 7); x1.fill();
+  }
+  glows = glows.filter(g => g.t < 1.6);
+  for (const r of rings) {
+    r.t += dt; const p = r.t / .7; if (p >= 1) continue;
+    x1.strokeStyle = `rgba(255,86,128,${.6 * (1 - p)})`; x1.lineWidth = 3 * (1 - p) + .5;
+    x1.beginPath(); x1.arc(r.x, r.y, lerp(10, 190, easeOut(p)) * U, 0, 7); x1.stroke();
+  }
+  rings = rings.filter(r => r.t < .7);
+
+  // bow aim + pull
+  const defAng = Math.atan2(HC.y - bow.y, HC.x - bow.x);
+  let ang = defAng, pull = 0;
+  if (drag) {
+    if (drag.auto) {
+      const p = clamp((now - drag.t0) / 1100, 0, 1), pl = easeOut(p) * 100 * U;
+      drag.dx = -Math.cos(defAng) * pl; drag.dy = -Math.sin(defAng) * pl;
+      if (p >= 1 && !drag.held) drag.held = now;
+      if (drag.held && now - drag.held > 220) { const a = defAng; drag = null; fire(a, 100 * U); }
+    }
+    if (drag) {
+      const d = Math.hypot(drag.dx, drag.dy);
+      pull = Math.min(d, 120 * U);
+      if (d > 8) ang = Math.atan2(-drag.dy, -drag.dx);
+    }
+  }
+  bow.pv += (pull - bow.pv) * Math.min(1, dt * 22);
+  bow.ang = bow.ang + angDiff(ang, bow.ang) * Math.min(1, dt * 14);
+  if (bow.state === 'flying' && !drag) bow.pv += (0 - bow.pv) * .5;
+
+  // bow
+  x1.save(); x1.translate(bow.x, bow.y); x1.rotate(bow.ang); x1.scale(U, U);
+  const p = bow.pv / U, L = 36, tip = -p * .16;
+  x1.lineCap = 'round';
+  x1.strokeStyle = '#5a2e2a'; x1.lineWidth = 3.6;
+  x1.beginPath(); x1.moveTo(tip, -L); x1.quadraticCurveTo(28 - p * .08, 0, tip, L); x1.stroke();
+  x1.strokeStyle = 'rgba(90,46,42,.8)'; x1.lineWidth = 1.3;
+  x1.beginPath(); x1.moveTo(tip, -L); x1.lineTo(-p - 2, 0); x1.lineTo(tip, L); x1.stroke();
+  if (bow.state === 'ready') { x1.translate(-p - 2 + 70, 0); drawArrow(x1, 0); }
+  x1.restore();
+
+  // flying arrow
+  if (arrow) {
+    if (!arrow.stuck) {
+      arrow.age += dt;
+      const ta = Math.atan2(HC.y - arrow.y, HC.x - arrow.x), diff = angDiff(ta, arrow.ang);
+      if (Math.abs(diff) < .62) arrow.ang += diff * Math.min(1, dt * 5);
+      arrow.x += Math.cos(arrow.ang) * arrow.sp * dt;
+      arrow.y += Math.sin(arrow.ang) * arrow.sp * dt;
+      if (Math.hypot(arrow.x - HC.x, arrow.y - HC.y) < HC.r * .85) onHit();
+      else if (arrow.x < -120 || arrow.x > W + 120 || arrow.y < -120 || arrow.y > H + 120 || arrow.age > 2.2) lostArrow();
+    }
+    if (arrow) {
+      let ax = arrow.x, ay = arrow.y;
+      if (arrow.stuck) { ax = HC.x + arrow.rx + (shake ? shake.ox : 0); ay = HC.y + arrow.ry + (shake ? shake.oy : 0); }
+      x1.save(); x1.translate(ax, ay); x1.scale(U, U); drawArrow(x1, arrow.ang); x1.restore();
+    }
+  }
+
+  // particles
+  for (const q of parts) {
+    q.life += dt; if (q.life > q.max) continue;
+    q.vy += 640 * U * dt; q.vx *= .992; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt;
+    x1.globalAlpha = 1 - q.life / q.max; x1.fillStyle = q.col;
+    if (q.heart) { x1.save(); x1.translate(q.x, q.y); x1.rotate(q.rot); heartPath(x1, 0, 0, q.size * 1.8); x1.fill(); x1.restore(); }
+    else { x1.beginPath(); x1.arc(q.x, q.y, q.size, 0, 7); x1.fill(); }
+  }
+  x1.globalAlpha = 1;
+  parts = parts.filter(q => q.life < q.max);
+}
+
+/* ============================================================
+   STAGE 2 — crimson
+   ============================================================ */
+async function type(el, str, per) {
+  for (const ch of str) {
+    const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; el.appendChild(s);
+    await sleep(per);
+  }
+}
+async function runStage2() {
+  await sleep(900);
+  await type($('#l1'), 'Happy', 110);
+  await sleep(120);
+  await type($('#l2'), 'Birthday', 100);
+  await sleep(250);
+  $('#s2').classList.add("showline");
+  await sleep(900);
+  $('#s2').classList.add("showsub");
+  await sleep(2300);
+  await flash();
+}
+async function flash() {
+  const chars = $('#l2').children;
+  const r = chars[Math.min(5, chars.length - 1)].getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height * .55;
+  const orb = $('#orbGlow');
+  orb.style.opacity = 1;
+  await orb.animate([
+    { transform: `translate(${x}px,${y}px) scale(0)`, opacity: 0 },
+    { transform: `translate(${x}px,${y}px) scale(.8)`, opacity: 1, offset: .6 },
+    { transform: `translate(${x}px,${y}px) scale(.62)`, opacity: 1, offset: .8 },
+    { transform: `translate(${x}px,${y}px) scale(.8)`, opacity: 1 }
+  ], { duration: 900, fill: 'forwards', easing: 'ease-out' }).finished;
+  const far = Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y));
+  const k = far / 30 / .62 * 1.15;
+  await orb.animate([
+    { transform: `translate(${x}px,${y}px) scale(.8)` },
+    { transform: `translate(${x}px,${y}px) scale(${k})` }
+  ], { duration: 1200, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' }).finished;
+  startStage3();
+  orb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' });
+}
+
+/* ============================================================
+   STAGE 3 — the tree
+   ============================================================ */
+let T = null, layer = null, layerDirty = true, t3start = 0, bokeh = [], petals = [], lastPetal = 0, sprites = [];
+
+function makeSprites() {
+  const cols = [['#ffd0dc', '#ff7a9e', '#f0366a'], ['#ffc2d1', '#ff5d8f', '#e0225a'], ['#ffe0e6', '#ff9bb5', '#ff4f80'],
+                ['#ffb3c6', '#ff4778', '#d91a55'], ['#ffd6c9', '#ff8f87', '#f2506a'], ['#ffc9dc', '#ff6fa0', '#e8306b']];
+  sprites = cols.map(c => {
+    const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d');
+    const gr = g.createRadialGradient(24, 24, 2, 32, 34, 34);
+    gr.addColorStop(0, c[0]); gr.addColorStop(.5, c[1]); gr.addColorStop(1, c[2]);
+    g.fillStyle = gr; heartPath(g, 32, 33, 27); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(21, 22, 6, 3.4, -.6, 0, 7); g.fill();
+    return s;
+  });
+}
+
+function buildTree() {
+  const portrait = H > W, rnd = mulberry(11);
+  const R = portrait ? Math.min(W * .30, H * .2) : Math.min(H * .24, W * .2);
+  T = { R, cx: W * (portrait ? .62 : .64), cy: H * (portrait ? .36 : .4), branches: [], blooms: [], growEnd: 0 };
+  const hf = (px, py, k) => { const x = (px - T.cx) / R / k, y = ((T.cy - py) / R + .12) / k; return Math.pow(x*x + y*y - 1, 3) - x*x*y*y*y; };
+  T.inHeart = (px, py, k = 1) => hf(px, py, k) <= 0;
+
+  const maxD = 7;
+  function make(x, y, ang, len, w0, depth, t0) {
+    let L = len, ex, ey, tries = 0;
+    for (;;) {
+      ex = x + Math.cos(ang) * L; ey = y + Math.sin(ang) * L;
+      if (depth === 0 || T.inHeart(ex, ey, 1.04)) break;
+      if (++tries > 4) return;
+      L *= .8;
+    }
+    const mx = (x + ex) / 2, my = (y + ey) / 2, nx = -(ey - y) / L, ny = (ex - x) / L;
+    const bd = (depth === 0 ? (rnd() - .5) * .16 : (rnd() - .5) * .38) * L;
+    const w1 = w0 * (depth === 0 ? .6 : .72);
+    const dur = depth === 0 ? 1.15 : .62 * Math.pow(.87, depth);
+    const b = { x0: x, y0: y, cx: mx + nx * bd, cy: my + ny * bd, x1: ex, y1: ey, w0, w1, depth, t0, t1: t0 + dur };
+    T.branches.push(b);
+    T.growEnd = Math.max(T.growEnd, b.t1);
+    if (depth >= maxD || L < R * .07) return;
+    const n = (depth > 1 && rnd() < .16) ? 3 : 2;
+    const sp = depth === 0 ? .62 : .5 - depth * .02;
+    const tAng = Math.atan2(b.y1 - b.cy, b.x1 - b.cx);
+    for (let i = 0; i < n; i++) {
+      let a = tAng + (i === 0 ? -1 : i === 1 ? 1 : (rnd() - .5) * .5) * sp * (.72 + rnd() * .56);
+      a += (-Math.PI / 2 - a) * .1;
+      make(ex, ey, a, (depth === 0 ? R * .85 : L * (.72 + rnd() * .1)), w1, depth + 1, b.t1 + rnd() * .05);
+    }
+  }
+  const baseY = H + 8, topY = T.cy + R * .62;
+  make(T.cx, baseY, -Math.PI / 2, baseY - topY, R * .1, 0, .05);
+
+  // blossoms
+  for (const b of T.branches) {
+    if (b.depth < 3) continue;
+    for (const s of [.4, .75, 1]) {
+      const q = 1 - s, px = q*q*b.x0 + 2*q*s*b.cx + s*s*b.x1, py = q*q*b.y0 + 2*q*s*b.cy + s*s*b.y1;
+      const reps = s === 1 ? 2 : 1;
+      for (let i = 0; i < reps; i++) {
+        const bx = px + (rnd() - .5) * R * .16, by = py + (rnd() - .5) * R * .16;
+        if (!T.inHeart(bx, by, 1.1)) continue;
+        T.blooms.push({ x: bx, y: by, s: R * (.075 + rnd() * .06), r: (rnd() - .5) * 1.1, sp: (rnd() * 6) | 0, d: b.t1 + .1 + rnd() * 1.1, p: rnd() * 6.28 });
+      }
+    }
+  }
+  for (let i = 0, n = 0; i < 4000 && n < 270; i++) {
+    const px = T.cx + (rnd() * 2.4 - 1.2) * R, py = T.cy + (rnd() * 2.5 - 1.25) * R;
+    if (!T.inHeart(px, py, .97)) continue; n++;
+    T.blooms.push({ x: px, y: py, s: R * (.07 + rnd() * .055), r: (rnd() - .5) * 1.1, sp: (rnd() * 6) | 0, d: 2.6 + rnd() * 2.8, p: rnd() * 6.28 });
+  }
+  // draw small ones first so the big ones sit on top — and bloom order stays random
+  T.blooms.sort((a, b) => a.s - b.s);
+
+  bokeh = Array.from({ length: 18 }, () => ({ x: rnd() * W, y: rnd() * H, r: (14 + rnd() * 46) * U, vx: (rnd() - .5) * 8, vy: -4 - rnd() * 8,
+    a: .12 + rnd() * .3, p: rnd() * 6.28, pink: rnd() < .3 }));
+}
+
+function drawBranches(ctx, t) {
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#4b2926';
+  for (const b of T.branches) {
+    let f = clamp((t - b.t0) / (b.t1 - b.t0), 0, 1);
+    if (f <= 0) continue;
+    f = 1 - Math.pow(1 - f, 2);
+    const n = Math.max(2, Math.ceil(14 * f));
+    let px = b.x0, py = b.y0;
+    for (let i = 1; i <= n; i++) {
+      const s = f * i / n, q = 1 - s;
+      const x = q*q*b.x0 + 2*q*s*b.cx + s*s*b.x1, y = q*q*b.y0 + 2*q*s*b.cy + s*s*b.y1;
+      ctx.lineWidth = lerp(b.w0, b.w1, s - f / n / 2);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+      px = x; py = y;
+    }
+  }
+}
+function renderLayer() {
+  layer = document.createElement('canvas'); layer.width = W * DPR; layer.height = H * DPR;
+  const g = layer.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  drawBranches(g, 1e6); layerDirty = false;
+}
+
+function frame3(now, dt) {
+  const t = (now - t3start) / 1000;
+  x3.setTransform(DPR, 0, 0, DPR, 0, 0);
+  x3.clearRect(0, 0, W, H);
+
+  // bokeh
+  for (const o of bokeh) {
+    o.x += o.vx * dt; o.y += o.vy * dt;
+    if (o.y < -o.r) { o.y = H + o.r; o.x = Math.random() * W; }
+    if (o.x < -o.r) o.x = W + o.r; if (o.x > W + o.r) o.x = -o.r;
+    const a = o.a * (.65 + .35 * Math.sin(t * .8 + o.p));
+    const g = x3.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+    const c = o.pink ? '255,170,190' : '255,255,255';
+    g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.7, `rgba(${c},${a * .6})`); g.addColorStop(1, `rgba(${c},0)`);
+    x3.fillStyle = g; x3.beginPath(); x3.arc(o.x, o.y, o.r, 0, 7); x3.fill();
+  }
+  if (t < 0) return;
+
+  // crown glow
+  const gp = clamp((t - 2.5) / 3, 0, 1);
+  if (gp > 0) {
+    const r = T.R * 1.7, g = x3.createRadialGradient(T.cx, T.cy, 0, T.cx, T.cy, r);
+    g.addColorStop(0, `rgba(255,120,160,${.28 * gp})`); g.addColorStop(1, 'rgba(255,120,160,0)');
+    x3.fillStyle = g; x3.beginPath(); x3.arc(T.cx, T.cy, r, 0, 7); x3.fill();
+  }
+
+  // tree
+  if (t >= T.growEnd + .1) {
+    if (layerDirty) renderLayer();
+    x3.drawImage(layer, 0, 0, W, H);
+  } else drawBranches(x3, t);
+
+  // blossoms
+  for (const b of T.blooms) {
+    const p = clamp((t - b.d) / .7, 0, 1); if (p <= 0) continue;
+    const sz = b.s * 2 * easeBack(p) * (1 + .05 * Math.sin(t * 1.6 + b.p));
+    const sw = Math.sin(t * .9 + b.p) * 1.3;
+    const c = Math.cos(b.r) * DPR, s = Math.sin(b.r) * DPR;
+    x3.setTransform(c, s, -s, c, (b.x + sw) * DPR, b.y * DPR);
+    x3.drawImage(sprites[b.sp], -sz / 2, -sz / 2, sz, sz);
+  }
+  x3.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  // falling petals
+  if (t > T.growEnd + 1.2 && now - lastPetal > 90 && petals.length < 70) {
+    lastPetal = now;
+    const b = T.blooms[(Math.random() * T.blooms.length) | 0];
+    if (t > b.d + .8) petals.push({ x: b.x, y: b.y, vy: 22 + Math.random() * 30, ph: Math.random() * 6, sz: b.s * 1.5, sp: b.sp, rot: Math.random() * 6, vr: (Math.random() - .5) * 2.2, age: 0 });
+  }
+  for (const q of petals) {
+    q.age += dt; q.y += q.vy * dt; q.x += Math.sin(q.age * 1.6 + q.ph) * 18 * dt + 6 * dt; q.rot += q.vr * dt;
+    const a = Math.min(1, q.age * 2) * (q.y > H * .92 ? clamp((H - q.y) / (H * .08), 0, 1) : 1);
+    x3.save(); x3.globalAlpha = a * .9; x3.translate(q.x, q.y); x3.rotate(q.rot);
+    x3.drawImage(sprites[q.sp], -q.sz / 2, -q.sz / 2, q.sz, q.sz); x3.restore();
+  }
+  petals = petals.filter(q => q.y < H);
+
+  if (t > 8) $('#replay').classList.add('show');
+}
+
+function startStage3() {
+  makeSprites(); state = 's3'; buildTree(); layerDirty = true;
+  t3start = performance.now() + 350;
+  $('#s3').classList.add('on');
+  $('#s2').classList.remove('on');
+}
+
+/* ============================================================
+   Main loop
+   ============================================================ */
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (state === 's1') frame1(now, dt); else if (state === 's3') frame3(now, dt);
+}
+
+$('#replay').addEventListener('click', () => location.reload());
+
+resize();
+requestAnimationFrame(loop);
+
+const jump = qs.get('stage');
+if (jump === '3') { $('#s1').style.display = 'none'; startStage3(); }
+else if (jump === '2') { $('#s1').style.display = 'none'; state = 's2'; $('#s2').classList.add('on'); runStage2(); }
+else armIdle();
+document.fonts && document.fonts.ready.then(layout1);
+})();
+</script>
+</body>
+</html>
